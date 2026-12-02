@@ -11,7 +11,7 @@ export type PageDef = {
 
 // 公開設定：この回まで公開する（値を変えてmainにpushすると自動デプロイで反映される）
 // 例: 第2回まで公開したい場合は 2 にする
-export const PUBLISHED_UP_TO: number = 3;
+export const PUBLISHED_UP_TO: number = 4;
 
 export const HOME: PageDef = { path: "/", title: "よろず屋API講座", file: "Home" };
 
@@ -230,7 +230,7 @@ export const SESSION4_PAGES: PageDef[] = [
     section: "session4",
     progressId: "s4-01-remote-migration",
     sectionLabel: "第4回 本番デプロイでよろず屋を開店しよう",
-    minutes: 15,
+    minutes: 20,
   },
   {
     path: "/session4/02-deploy",

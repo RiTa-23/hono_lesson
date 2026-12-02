@@ -59,13 +59,36 @@ export function RemoteMigration() {
       <CopyBlock
         lang="text"
         title="出力例"
-        code={`✅ Successfully created DB 'yorozuya-db'
+        code={`✅ Successfully created DB 'yorozuya-db' in region APAC
+Created your new D1 database.
 
-[[d1_databases]]
-binding = "DB"
-database_name = "yorozuya-db"
-database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`}
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+{
+  "d1_databases": [
+    {
+      "binding": "yorozuya_db",
+      "database_name": "yorozuya-db",
+      "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf? › (Y/n)`}
       />
+      <Callout variant="warn" title="「代わりに追記しましょうか？」には n と答える">
+        <p>
+          最後に<code className="rounded bg-muted px-1.5 py-0.5 text-xs">Would you like Wrangler to add it on your behalf?</code>
+          （wranglerが設定ファイルに追記しましょうか？）と聞かれたら、
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">n</code>
+          を入力してEnterを押してください。案内の
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">binding</code>
+          は<code className="rounded bg-muted px-1.5 py-0.5 text-xs">"yorozuya_db"</code>
+          になっていて、そのまま追記させると第3回で書いた
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">"DB"</code>
+          とは別の設定がもう1つ増えてしまいます。
+          今回はすでにある設定の<code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
+          だけを、次の手順で自分で書き換えます。
+        </p>
+      </Callout>
 
       <h2 className="mt-10 text-xl font-bold">3. wrangler.jsoncのdatabase_idを差し替える</h2>
       <p className="mt-3 leading-relaxed">
@@ -86,13 +109,25 @@ database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`}
     }
   ]`}
       />
-      <Callout variant="info" title="ローカルのデータはそのまま残る">
+      <Callout variant="warn" title="書き換えると、ローカルのD1は空っぽの別物になる">
         <p>
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
-          を本物にしても、<code className="rounded bg-muted px-1.5 py-0.5 text-xs">--local</code>
-          で作ったテーブルやデータは手元に残っています。ローカルのD1と本番のD1は、
-          同じ設定を共有しつつ中身はまったく別物です。
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">--local</code>
+          のD1は、<code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
+          ごとに別のファイル（<code className="rounded bg-muted px-1.5 py-0.5 text-xs">backend/.wrangler/</code>
+          の下）で管理されています。そのため<code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
+          を書き換えると、ローカルでは新しい空のD1が使われるようになり、第3回で作ったテーブルやデータは見えなくなります
+          （古いファイル自体は残っていますが、使われなくなります）。
         </p>
+        <p className="mt-2">
+          この後もローカルの<code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun run dev</code>
+          で開発を続けたい場合は、第3回の依頼No.05と同じ2つのコマンドで、ローカルにもう一度テーブルと初期データを作り直してください。
+        </p>
+        <CopyBlock
+          lang="bash"
+          title="ターミナル（ローカルも使い続けたい場合だけ）"
+          code={`bun wrangler d1 migrations apply yorozuya-db --local
+bun wrangler d1 execute yorozuya-db --local --file ./seed.sql`}
+        />
       </Callout>
 
       <h2 className="mt-10 text-xl font-bold">4. 本番D1にマイグレーションを反映する</h2>
@@ -158,8 +193,9 @@ database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`}
         </li>
         <li>
           ログインを省略しようとして<code className="rounded bg-muted px-1.5 py-0.5 text-xs">--temporary</code>
-          （一時アカウント）でしのごうとする → 権限が足りず、D1の作成はできません。
-          通常のアカウントでログインしてください。
+          （お試し用の一時アカウント）を付けて実行する → 一時アカウントは期限付きで、
+          期限内に自分のアカウントへ引き継がないと、作ったD1もWorkerも消えてしまいます。
+          この講座では、手順1のとおり自分のアカウントでログインして進めてください。
         </li>
         <li>
           <code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
@@ -171,11 +207,16 @@ database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`}
           に貼り直しましょう。
         </li>
         <li>
-          初期データ投入コマンドを2回実行してしまい、商品が重複登録される →
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">SELECT * FROM items</code>
-          で件数を確認してから投入する習慣をつけましょう。重複してしまった場合は
+          初期データ投入コマンドを2回実行してしまい、商品とプレイヤーが重複登録される →
+          投入前に<code className="rounded bg-muted px-1.5 py-0.5 text-xs">SELECT * FROM items</code>
+          で件数を確認する習慣をつけましょう。重複してしまった場合は、2回目に増えた行（商品は6件目以降、プレイヤーは2人目以降）だけを消します。
           <code className="rounded bg-muted px-1.5 py-0.5 text-xs">DELETE FROM items</code>
-          で一度空にしてからやり直せます。
+          で全部消して入れ直すのはNGです。IDは1に戻らず続きの番号から振られるため、商品のIDがずれ、APIが使うプレイヤー（ID=1）も見つからなくなります。
+          <CopyBlock
+            lang="bash"
+            title="重複した行だけを消す"
+            code={`bun wrangler d1 execute yorozuya-db --remote --command "DELETE FROM items WHERE id > 5; DELETE FROM player WHERE id > 1"`}
+          />
         </li>
       </ul>
 
