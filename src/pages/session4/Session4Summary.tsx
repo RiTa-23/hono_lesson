@@ -42,7 +42,7 @@ export function Session4Summary() {
             </tr>
             <tr>
               <td className="px-4 py-2 font-medium">第3回</td>
-              <td className="px-4 py-2">D1データベース、Drizzle ORM、マイグレーション、CRUD実装</td>
+              <td className="px-4 py-2">D1データベース、Drizzle ORM、マイグレーション、APIをDBの読み書きに書き換え（ローカル）</td>
             </tr>
             <tr>
               <td className="px-4 py-2 font-medium">第4回</td>

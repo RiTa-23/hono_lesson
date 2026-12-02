@@ -36,7 +36,7 @@ const TERMS: { term: string; reading?: string; body: string }[] = [
   },
   {
     term: "compatibility_date",
-    body: "wrangler.jsoncに設定する、Workersのランタイム挙動の基準日。古いままだと警告が出ることがあるため、定期的に最新化する。",
+    body: "wrangler.jsoncに設定する、Workersのランタイム挙動の基準日。その日付時点の挙動で動き続けるので、古い日付のままでも問題はない。未来の日付や、インストール済みのwranglerが対応しているより新しい日付にすると、警告やデプロイ時のエラーになる。",
   },
   {
     term: "wrangler tail",
@@ -44,7 +44,7 @@ const TERMS: { term: string; reading?: string; body: string }[] = [
   },
   {
     term: "本番のCORS設定",
-    body: "cors()のoriginを本番フロントエンドのURLに絞る設定。開発中はすべて許可していたが、本番では許可するオリジンを限定するのが望ましい。",
+    body: "cors()のoriginで、本番でアクセスを許可するオリジンを指定する設定。フロントも公開する場合は、開発用のhttp://localhost:5173に加えて公開先のURL（例：〜.pages.dev）を配列で並べて許可する。変更したら再デプロイが必要。",
   },
 ];
 

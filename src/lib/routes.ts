@@ -230,7 +230,7 @@ export const SESSION4_PAGES: PageDef[] = [
     section: "session4",
     progressId: "s4-01-remote-migration",
     sectionLabel: "第4回 本番デプロイでよろず屋を開店しよう",
-    minutes: 15,
+    minutes: 20,
   },
   {
     path: "/session4/02-deploy",

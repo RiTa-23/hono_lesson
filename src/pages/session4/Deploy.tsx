@@ -40,6 +40,15 @@ export function Deploy() {
         内部的には<code className="rounded bg-muted px-1.5 py-0.5 text-xs">wrangler deploy</code>
         が実行されます。しばらく待つと、次のようなURLが表示されます。
       </p>
+      <Callout variant="info" title="初回はworkers.devのサブドメインを聞かれることがある">
+        <p>
+          アカウントを作ったばかりだと、
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">Would you like to register a workers.dev subdomain now?</code>
+          と聞かれることがあります。<code className="rounded bg-muted px-1.5 py-0.5 text-xs">y</code>
+          を入力し、続けて好きなサブドメイン名（半角英数字とハイフン）を入力してください。
+          ここで決めた名前が、公開URLの「あなたのサブドメイン」の部分になります。
+        </p>
+      </Callout>
       <CopyBlock
         lang="text"
         title="出力例"
@@ -59,11 +68,11 @@ Current Version ID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`}
         code={`curl https://backend.あなたのサブドメイン.workers.dev/api/items`}
       />
       <p className="mt-3 leading-relaxed">
-        第3回で本番D1に投入した商品データが返ってくれば、デプロイは成功です。
+        依頼No.01で本番D1に投入した商品データが返ってくれば、デプロイは成功です。
         「開発サーバーを起動しているPCの電源を切っても」このURLはずっと動き続けます。
       </p>
 
-      <Callout variant="tip" title="第1回のデプロイと同じ仕組み">
+      <Callout variant="tip" title="Cloudflare PagesとWorkersの違い">
         <p>
           教材サイト自体（このWebページ）もCloudflare Pagesにデプロイされていますが、今回のbackendは
           <span className="font-medium">Cloudflare Workers</span>という別のサービスにデプロイします。
@@ -95,7 +104,8 @@ Current Version ID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`}
           を直接実行してください。
         </li>
         <li>
-          ログインしていないと言われる → 依頼No.01の
+          ログインしていないと言われる（<code className="rounded bg-muted px-1.5 py-0.5 text-xs">Not logged in</code>
+          など） → 依頼No.01の
           <code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun wrangler login</code>
           をもう一度実行し、<code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun wrangler whoami</code>
           でアカウントが表示されるか確認しましょう。

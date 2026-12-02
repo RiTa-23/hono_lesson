@@ -142,10 +142,10 @@ INSERT INTO player (gold) VALUES (500);`}
         </li>
         <li>
           <code className="rounded bg-muted px-1.5 py-0.5 text-xs">seed.sql</code>
-          を2回実行してしまい、商品が重複して登録される →
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun wrangler d1 execute yorozuya-db --local --command "DELETE FROM items"</code>
-          で一度空にしてから、もう一度投入し直せます（<code className="rounded bg-muted px-1.5 py-0.5 text-xs">player</code>
-          も同様です）。
+          を2回実行してしまい、商品とプレイヤーが重複して登録される →
+          2回目に増えた行（商品は6件目以降、プレイヤーは2人目以降）だけを
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun wrangler d1 execute yorozuya-db --local --command "DELETE FROM items WHERE id &gt; 5; DELETE FROM player WHERE id &gt; 1"</code>
+          で消してください（全部消して入れ直すと、IDが1に戻らず続きの番号から振られるため、APIが使うプレイヤー（ID=1）が見つからなくなります）。
         </li>
         <li>
           （Windows）<code className="rounded bg-muted px-1.5 py-0.5 text-xs">workerd.exe</code>

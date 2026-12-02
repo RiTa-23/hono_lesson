@@ -114,7 +114,7 @@ const TERMS: { term: string; reading?: string; body: string }[] = [
   },
   {
     term: "Cloudflare Workers",
-    body: "Cloudflare社が提供する、世界中のサーバー上でコードを動かす実行環境。第3回・第4回で、ローカル開発のAPIをこの上にデプロイする。",
+    body: "Cloudflare社が提供する、世界中のサーバー上でコードを動かす実行環境。第3回でWorkersの開発環境（wrangler）に移行し、第4回でローカル開発のAPIをこの上にデプロイする。",
   },
   {
     term: "RPC",
