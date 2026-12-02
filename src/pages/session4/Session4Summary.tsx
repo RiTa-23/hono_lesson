@@ -52,6 +52,73 @@ export function Session4Summary() {
         </table>
       </div>
 
+      <p className="mt-8 leading-relaxed">
+        ここからは、全4回でたどった「設計→実装→検証→永続化→公開」の流れを、手順として振り返ります。
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold">1. 設計：APIの形を決める</h2>
+      <p className="mt-3 leading-relaxed">
+        <code className="rounded bg-muted px-1.5 py-0.5 text-xs">GET /api/items</code>
+        や<code className="rounded bg-muted px-1.5 py-0.5 text-xs">POST /api/purchase</code>
+        など、どのURLで何を受け取り、どんな形のレスポンスを返すかを決めました。
+        このレスポンスの形（契約）を守り続けたおかげで、後から中身をD1に置き換えてもフロントは無傷でした。
+      </p>
+
+      <h2 className="mt-10 text-xl font-bold">2. 実装：Honoでエンドポイントを書く</h2>
+      <p className="mt-3 leading-relaxed">
+        第1回でHonoを使ってGET/POSTのAPIを実装し、CORSを設定してReactの画面から呼び出せるようにしました。
+      </p>
+
+      <h2 className="mt-10 text-xl font-bold">3. 検証：入力をチェックし、動作をテストで確かめる</h2>
+      <p className="mt-3 leading-relaxed">
+        第2回でzod・zod-openapiによるバリデーションを入れ、Swagger UIでドキュメントを確認し、
+        テストコードでAPIの動作を確かめられるようにしました。
+      </p>
+
+      <h2 className="mt-10 text-xl font-bold">4. 永続化：D1とDrizzle ORMでデータを残す</h2>
+      <p className="mt-3 leading-relaxed">
+        第3回でD1とDrizzle ORMを導入し、マイグレーションでテーブルを作って、APIをDBの読み書きに書き換えました。
+        ここまではすべて<code className="rounded bg-muted px-1.5 py-0.5 text-xs">--local</code>
+        の手元の環境で完結していました。
+      </p>
+
+      <h2 className="mt-10 text-xl font-bold">5. 公開：本番D1を用意してWorkersにデプロイする</h2>
+      <p className="mt-3 leading-relaxed">
+        第4回で<code className="rounded bg-muted px-1.5 py-0.5 text-xs">--remote</code>
+        を付けて本番D1にマイグレーションと初期データを反映し、
+        <code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun run deploy</code>
+        でCloudflare Workersに公開しました。最後にフロントの
+        <code className="rounded bg-muted px-1.5 py-0.5 text-xs">API_BASE</code>
+        を本番URLにつなぎ替えて、本番のよろず屋で売り買いできることを確かめました。
+      </p>
+
+      <h2 className="mt-10 text-xl font-bold">よくあるつまずき</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed">
+        <li>
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">--remote</code>
+          を付け忘れて、本番に反映したつもりがローカルにしか反映されていない →
+          実行前にコマンドのフラグを指差し確認しましょう。また、
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">database_id</code>
+          が仮の値のままだとIDが見つからないというエラーになるので、
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun wrangler d1 list</code>
+          で正しいIDを確認して<code className="rounded bg-muted px-1.5 py-0.5 text-xs">wrangler.jsonc</code>
+          に貼り直します（依頼No.01）。
+        </li>
+        <li>
+          デプロイしたのに「反映されない」 → localhost:3000を叩き続けていたり、フロントの
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">API_BASE</code>
+          が<code className="rounded bg-muted px-1.5 py-0.5 text-xs">localhost:3000</code>
+          のままだったりすることがよくあります。アクセス先が
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">workers.dev</code>
+          のURLになっているか確認しましょう（依頼No.02・No.03）。
+        </li>
+        <li>
+          backendのコード（CORSの設定など）を直したのに、本番の挙動が変わらない →
+          本番に反映するには<code className="rounded bg-muted px-1.5 py-0.5 text-xs">bun run deploy</code>
+          で再デプロイが必要です。保存しただけでは反映されません（依頼No.03）。
+        </li>
+      </ul>
+
       <h2 className="mt-10 text-xl font-bold">これから発展させるなら</h2>
       <p className="mt-3 leading-relaxed">
         よろず屋APIはここで一区切りですが、余力があればこんな拡張にも挑戦してみてください。
